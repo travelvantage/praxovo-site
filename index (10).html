@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praxovo — AI Patient Concierge for Dental Clinics</title>
+<meta name="description" content="Praxovo is an AI patient concierge that qualifies international dental enquiries 24/7 — in the patient's language, from your clinic's approved content only.">
+<meta property="og:title" content="Praxovo — AI Patient Concierge for Dental Clinics">
+<meta property="og:description" content="Answers international dental enquiries 24/7 in the patient's language, from your approved content only. No health claims. Just booked consultations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://praxovo.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Praxovo",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "AI patient concierge for dental and medical tourism clinics. Qualifies international patient enquiries 24/7 in the patient's language, from clinic-approved content only, with built-in compliance and GDPR Art. 9 consent handling.",
+  "url": "https://praxovo.com",
+  "offers": {
+    "@type": "Offer",
+    "category": "SaaS",
+    "priceSpecification": {
+      "@type": "PriceSpecification",
+      "description": "One-time setup fee plus monthly SaaS retainer. No per-lead fees."
+    }
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "Aeterna Systems LLC",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "30 N Gould St Ste N",
+      "addressLocality": "Sheridan",
+      "addressRegion": "WY",
+      "postalCode": "82801",
+      "addressCountry": "US"
+    },
+    "email": "robert@aeternaprime.com"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Dental and medical tourism clinics"
+  }
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ink:#0d0f14;
+--ink2:#3d4149;
+--ink3:#888d9b;
+--bg:#f6f5f1;
+--white:#ffffff;
+--bdr:#e4e2dc;
+--bdr2:#ccc9c0;
+--T:#0b6b57;
+--Td:#084f40;
+--Tl:#e4f2ee;
+--Tm:#1a8870;
+--warm:#ede9e0;
+--r:7px;
+--max:1160px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+
+/* LANG SYSTEM */
+[data-lang="en"] .t-de,[data-lang="en"] .t-hu,[data-lang="en"] .t-ie{display:none}
+[data-lang="de"] .t-en,[data-lang="de"] .t-hu,[data-lang="de"] .t-ie{display:none}
+[data-lang="hu"] .t-en,[data-lang="hu"] .t-de,[data-lang="hu"] .t-ie{display:none}
+[data-lang="ie"] .t-en,[data-lang="ie"] .t-de,[data-lang="ie"] .t-hu{display:none}
+
+/* TOP BAR */
+.topbar{background:var(--ink);padding:0.5rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.tb-msg{font-size:0.73rem;color:rgba(255,255,255,0.4);white-space:nowrap}
+.tb-msg b{color:rgba(255,255,255,0.65);font-weight:400}
+.langs{display:flex;gap:2px}
+.lb{background:none;border:none;cursor:pointer;font-size:0.72rem;font-family:'Inter',sans-serif;color:rgba(255,255,255,0.35);padding:0.25rem 0.55rem;border-radius:4px;transition:all 0.12s;display:flex;align-items:center;gap:0.3rem}
+.lb:hover,.lb.on{color:#fff;background:rgba(255,255,255,0.1)}
+.lb .f{font-size:0.9rem;line-height:1}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr)}
+.nav-w{max-width:var(--max);margin:0 auto;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.logo{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--ink);text-decoration:none;font-weight:400;letter-spacing:-0.01em}
+.logo-dot{color:var(--T)}
+.nav-r{display:flex;align-items:center;gap:1.75rem}
+.nav-a{font-size:0.83rem;color:var(--ink2);text-decoration:none;transition:color 0.15s}
+.nav-a:hover{color:var(--ink)}
+.nav-btn{background:var(--T);color:#fff;padding:0.55rem 1.25rem;border-radius:var(--r);font-size:0.83rem;font-weight:500;text-decoration:none;transition:background 0.15s;white-space:nowrap}
+.nav-btn:hover{background:var(--Td)}
+
+/* HERO */
+.hero{padding:6rem 2rem 5rem;background:var(--white)}
+.hero-w{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:54% 46%;gap:4rem;align-items:center}
+@media(max-width:880px){.hero-w{grid-template-columns:1fr;gap:3rem}}
+.hero-pill{display:inline-flex;align-items:center;gap:0.45rem;background:var(--Tl);color:var(--T);font-size:0.73rem;font-weight:500;letter-spacing:0.055em;text-transform:uppercase;padding:0.3rem 0.8rem 0.3rem 0.55rem;border-radius:100px;margin-bottom:1.5rem}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:var(--T)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.8vw,4.1rem);line-height:1.07;letter-spacing:-0.025em;color:var(--ink);margin-bottom:1.5rem;font-weight:400}
+h1 i{color:var(--T);font-style:italic}
+.h1-sub{font-size:1.05rem;color:var(--ink2);line-height:1.8;font-weight:300;margin-bottom:2.5rem;max-width:460px}
+.cta-row{display:flex;gap:0.875rem;flex-wrap:wrap}
+.cta-p{background:var(--T);color:#fff;padding:0.9rem 1.75rem;border-radius:var(--r);font-size:0.9rem;font-weight:500;text-decoration:none;transition:background 0.15s;display:inline-flex;align-items:center;gap:0.4rem}
+.cta-p:hover{background:var(--Td)}
+.cta-s{background:transparent;color:var(--ink);padding:0.9rem 1.75rem;border-radius:var(--r);font-size:0.9rem;text-decoration:none;border:1px solid var(--bdr2);transition:border-color 0.15s}
+.cta-s:hover{border-color:var(--ink3)}
+
+/* CHAT */
+.chat-box{background:var(--white);border:1px solid var(--bdr);border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,0.07),0 2px 8px rgba(0,0,0,0.04);overflow:hidden}
+.chat-hd{display:flex;align-items:center;gap:0.75rem;padding:1.1rem 1.25rem;border-bottom:1px solid var(--bdr);background:var(--bg)}
+.chat-av{width:36px;height:36px;border-radius:50%;background:var(--Tl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-av svg{width:16px;height:16px;stroke:var(--T);fill:none;stroke-width:2}
+.chat-nm{font-size:0.83rem;font-weight:500;color:var(--ink)}
+.chat-st{font-size:0.7rem;color:var(--Tm);display:flex;align-items:center;gap:0.3rem;margin-top:1px}
+.odot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.chat-body{padding:1.1rem 1.25rem;min-height:220px;display:flex;flex-direction:column;gap:0.55rem}
+.bbl{padding:0.65rem 0.95rem;border-radius:10px;font-size:0.82rem;line-height:1.55;max-width:90%;opacity:0;transform:translateY(5px);transition:opacity 0.3s,transform 0.3s}
+.bbl.vis{opacity:1;transform:translateY(0)}
+.bbl.p{background:var(--bg);color:var(--ink2);align-self:flex-start;border-radius:10px 10px 10px 2px}
+.bbl.b{background:var(--Tl);color:#064f3c;align-self:flex-end;border-radius:10px 10px 2px 10px}
+.bbl.b strong{color:var(--T)}
+.typr{display:none;align-self:flex-end;padding:0.55rem 0.85rem;background:var(--Tl);border-radius:10px 10px 2px 10px;gap:4px}
+.typr.vis{display:flex}
+.td{width:5px;height:5px;border-radius:50%;background:var(--Tm);animation:tda 1.1s infinite}
+.td:nth-child(2){animation-delay:.17s}
+.td:nth-child(3){animation-delay:.34s}
+@keyframes tda{0%,80%,100%{opacity:.3;transform:scale(.75)}40%{opacity:1;transform:scale(1)}}
+.chat-ft{padding:0.75rem 1.25rem;border-top:1px solid var(--bdr);display:flex;gap:0.5rem;flex-wrap:wrap}
+.lang-badge{font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:100px;border:1px solid var(--bdr);color:var(--ink3)}
+
+/* STATS */
+.stats{background:var(--warm);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:3.5rem 2rem}
+.stats-w{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+@media(max-width:700px){.stats-w{grid-template-columns:repeat(2,1fr)}}
+.stat{text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.6rem;color:var(--ink);line-height:1;font-weight:400}
+.stat-n.accent{color:var(--T)}
+.stat-l{font-size:0.76rem;color:var(--ink3);margin-top:0.4rem;line-height:1.45}
+
+/* SECTIONS */
+.sec{padding:5.5rem 2rem}
+.sec-w{max-width:var(--max);margin:0 auto}
+.sec-bg{background:var(--bg);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+.ey{font-size:0.7rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--T);margin-bottom:0.7rem}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,2.9rem);letter-spacing:-0.022em;line-height:1.14;color:var(--ink);margin-bottom:1rem;font-weight:400}
+h2 i{color:var(--T);font-style:italic}
+.sec-sub{font-size:0.95rem;color:var(--ink2);line-height:1.78;font-weight:300;max-width:520px;margin-bottom:3rem}
+
+/* PROBLEM */
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:820px){.prob-grid{grid-template-columns:1fr}}
+.pc{padding:1.75rem;border:1px solid var(--bdr);border-radius:12px;background:var(--white)}
+.pc-ico{font-size:1.4rem;margin-bottom:1.1rem;display:block}
+.pc h3{font-size:0.92rem;font-weight:500;color:var(--ink);margin-bottom:0.4rem}
+.pc p{font-size:0.83rem;color:var(--ink2);line-height:1.65}
+
+/* VS */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+@media(max-width:680px){.vs{grid-template-columns:1fr}}
+.vs-col{border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
+.vs-h{padding:0.85rem 1.35rem;font-size:0.73rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem}
+.vs-h.bad{background:#fef2f2;color:#b91c1c;border-bottom:1px solid #fde8e8}
+.vs-h.good{background:var(--Tl);color:var(--T);border-bottom:1px solid #c8e8e0}
+.vs-b{padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:0.8rem;background:var(--white)}
+.vi{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.83rem;color:var(--ink2);line-height:1.55}
+.vi-i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.62rem;font-weight:700;margin-top:1px}
+.vi-i.x{background:#fee2e2;color:#dc2626}
+.vi-i.c{background:var(--Tl);color:var(--T)}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem}
+@media(max-width:880px){.how-grid{grid-template-columns:1fr;gap:2.5rem}}
+.steps{display:flex;flex-direction:column;position:relative}
+.steps::before{content:'';position:absolute;left:19px;top:28px;bottom:28px;width:1px;background:var(--bdr)}
+.si{display:flex;gap:1.25rem;padding-bottom:2.25rem;position:relative}
+.si:last-child{padding-bottom:0}
+.si-dot{width:40px;height:40px;border-radius:50%;background:var(--white);border:1.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;color:var(--T);flex-shrink:0;z-index:1;transition:all 0.2s}
+.si:hover .si-dot{border-color:var(--T);background:var(--Tl)}
+.si-body{padding-top:0.6rem}
+.si-body h4{font-size:0.92rem;font-weight:500;color:var(--ink);margin-bottom:0.35rem}
+.si-body p{font-size:0.83rem;color:var(--ink2);line-height:1.65}
+.pipe{background:var(--white);border:1px solid var(--bdr);border-radius:14px;overflow:hidden}
+.pipe-h{padding:0.9rem 1.35rem;border-bottom:1px solid var(--bdr);font-size:0.7rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink3)}
+.pi{display:flex;align-items:center;gap:0.875rem;padding:0.875rem 1.25rem;border-bottom:1px solid var(--bdr);transition:background 0.15s}
+.pi:hover{background:var(--bg)}
+.pi:last-child{border-bottom:none}
+.pi-fl{font-size:1.25rem;flex-shrink:0;line-height:1}
+.pi-inf{flex:1;min-width:0}
+.pi-nm{font-size:0.82rem;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi-sb{font-size:0.7rem;color:var(--ink3)}
+.pib{font-size:0.67rem;font-weight:500;padding:0.2rem 0.6rem;border-radius:100px;white-space:nowrap;flex-shrink:0}
+.b-live{background:#e6f4f1;color:var(--T)}
+.b-bkd{background:#fef3e2;color:#a16207}
+.b-nur{background:#ede9fe;color:#5b21b6}
+.b-rt{background:#f0fdf4;color:#166534}
+
+/* COMPLIANCE */
+.cpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:880px){.cpl-grid{grid-template-columns:1fr;gap:2.5rem}}
+.cpl-txt p{font-size:0.93rem;color:var(--ink2);line-height:1.8;font-weight:300;margin-top:1rem;max-width:440px}
+.rules{background:var(--ink);border-radius:14px;padding:2rem}
+.rules-ttl{font-size:0.68rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07)}
+.rule{display:flex;gap:0.875rem;align-items:flex-start;padding-bottom:0.9rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.rule:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
+.ri{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ri svg{width:9px;height:9px;stroke:#4fd4b8;fill:none;stroke-width:2.5}
+.rule p{font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.6}
+.rule strong{color:#fff;font-weight:500}
+
+/* MODEL */
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+@media(max-width:820px){.model-grid{grid-template-columns:1fr}}
+.mc{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:1.75rem}
+.mc.feat{border-color:var(--T);box-shadow:0 0 0 3px rgba(11,107,87,0.07)}
+.mc-tag{font-size:0.7rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--T);margin-bottom:0.65rem}
+.mc-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink);margin-bottom:0.35rem;font-weight:400}
+.mc-sub{font-size:0.8rem;color:var(--ink3);margin-bottom:1.2rem;line-height:1.5}
+.mc-div{height:1px;background:var(--bdr);margin-bottom:1.2rem}
+.mc-feat{display:flex;flex-direction:column;gap:0.6rem;list-style:none}
+.mc-feat li{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.82rem;color:var(--ink2);line-height:1.5}
+.mc-feat li::before{content:'';width:14px;height:14px;border-radius:50%;background:var(--Tl);border:1.5px solid var(--Tm);flex-shrink:0;margin-top:2px}
+
+/* DEMO FORM */
+.demo-sec{background:var(--ink);padding:6rem 2rem}
+.demo-w{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:880px){.demo-w{grid-template-columns:1fr;gap:3rem}}
+.demo-ey{font-size:0.7rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.75rem}
+h2.demo-h{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.75rem);letter-spacing:-0.022em;line-height:1.14;color:#fff;margin-bottom:1.25rem;font-weight:400}
+h2.demo-h i{color:#4fd4b8;font-style:italic}
+.demo-txt{font-size:0.93rem;color:rgba(255,255,255,0.55);line-height:1.78;font-weight:300;margin-bottom:1.75rem}
+.demo-pts{display:flex;flex-direction:column;gap:0.7rem}
+.dp{display:flex;gap:0.75rem;align-items:flex-start;font-size:0.83rem;color:rgba(255,255,255,0.6);line-height:1.55}
+.dp-d{width:17px;height:17px;border-radius:50%;background:rgba(79,212,184,0.12);border:1px solid rgba(79,212,184,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:0.58rem;color:#4fd4b8;font-weight:700}
+
+/* FORM */
+.form-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:2rem}
+.form-ttl{font-size:0.97rem;font-weight:500;color:#fff;margin-bottom:0.3rem}
+.form-st{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-bottom:1.5rem}
+.fg{margin-bottom:0.9rem}
+.fg label{display:block;font-size:0.72rem;color:rgba(255,255,255,0.45);margin-bottom:0.35rem;letter-spacing:0.02em}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.11);border-radius:var(--r);padding:0.7rem 0.875rem;font-family:'Inter',sans-serif;font-size:0.85rem;color:#fff;outline:none;transition:border-color 0.15s;-webkit-appearance:none}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,0.2)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(79,212,184,0.45)}
+.fg select{cursor:pointer;color:rgba(255,255,255,0.55)}
+.fg select option{background:#1a1d26;color:#fff}
+.fg textarea{resize:vertical;min-height:72px;font-size:0.84rem}
+.fg-2{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem}
+@media(max-width:480px){.fg-2{grid-template-columns:1fr}}
+.sbtn{width:100%;background:var(--T);color:#fff;padding:0.875rem;border:none;border-radius:var(--r);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;cursor:pointer;transition:background 0.15s;margin-top:0.25rem}
+.sbtn:hover{background:var(--Tm)}
+.sbtn:disabled{opacity:0.5;cursor:not-allowed}
+.fnote{font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:0.75rem;text-align:center;line-height:1.5}
+.fsuccess{display:none;text-align:center;padding:2rem 0}
+.fsuccess .fs-ico{font-size:2rem;margin-bottom:1rem}
+.fsuccess h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:#4fd4b8;margin-bottom:0.65rem;font-weight:400}
+.fsuccess p{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.65}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding:2rem}
+.ft-w{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;font-weight:400}
+.ft-txt{font-size:0.74rem;color:rgba(255,255,255,0.3)}
+.ft-txt a{color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.15s}
+.ft-txt a:hover{color:#fff}
+
+@media(max-width:600px){.nav-a{display:none}}
+@media(prefers-reduced-motion:reduce){
+.bbl{opacity:1!important;transform:none!important;transition:none!important}
+.td{animation:none!important}
+.pill-dot,.odot{animation:none!important}
+*{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="tb-msg">
+    <span class="t-en">AI concierge for <b>dental &amp; medical tourism clinics</b></span>
+    <span class="t-de">KI-Concierge für <b>Dental- und Medizintourismus-Kliniken</b></span>
+    <span class="t-hu">AI concierge <b>fogászati és orvosi turizmust kínáló klinikáknak</b></span>
+    <span class="t-ie">AI concierge for <b>dental &amp; medical tourism clinics in Budapest</b></span>
+  </span>
+  <div class="langs" role="group" aria-label="Language">
+    <button class="lb on" onclick="setLang('en')" aria-label="English"><span class="f" aria-hidden="true">🇬🇧</span>EN</button>
+    <button class="lb" onclick="setLang('de')" aria-label="Deutsch"><span class="f" aria-hidden="true">🇩🇪</span>DE</button>
+    <button class="lb" onclick="setLang('hu')" aria-label="Magyar"><span class="f" aria-hidden="true">🇭🇺</span>HU</button>
+    <button class="lb" onclick="setLang('ie')" aria-label="English (Ireland)"><span class="f" aria-hidden="true">🇮🇪</span>IE</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-w">
+    <a class="logo" href="#">Praxovo<span class="logo-dot">.</span></a>
+    <div class="nav-r">
+      <a class="nav-a" href="#how"><span class="t-en">How it works</span><span class="t-de">So funktioniert es</span><span class="t-hu">Hogyan működik</span><span class="t-ie">How it works</span></a>
+      <a class="nav-a" href="#comply"><span class="t-en">Compliance</span><span class="t-de">Compliance</span><span class="t-hu">Megfelelőség</span><span class="t-ie">Compliance</span></a>
+      <a class="nav-a" href="#pricing"><span class="t-en">Pricing</span><span class="t-de">Preise</span><span class="t-hu">Árazás</span><span class="t-ie">Pricing</span></a>
+      <a class="nav-btn" href="#demo"><span class="t-en">Book a demo</span><span class="t-de">Demo anfragen</span><span class="t-hu">Demót kérek</span><span class="t-ie">Book a demo</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-w">
+    <div>
+      <div class="hero-pill"><span class="pill-dot"></span>
+        <span class="t-en">AI SaaS · Dental &amp; Medical Tourism</span>
+        <span class="t-de">KI-SaaS · Dental- &amp; Medizintourismus</span>
+        <span class="t-hu">AI SaaS · Fogászati &amp; Orvosi Turizmus</span>
+        <span class="t-ie">AI SaaS · Dental Tourism · Budapest</span>
+      </div>
+      <h1>
+        <span class="t-en">The patient who wrote at midnight <i>just booked.</i></span>
+        <span class="t-de">Der Patient, der um Mitternacht schrieb, <i>hat gerade gebucht.</i></span>
+        <span class="t-hu">Aki éjfélkor írt, <i>most épp foglalt.</i></span>
+        <span class="t-ie">The patient who messaged from Dublin at midnight <i>just booked.</i></span>
+      </h1>
+      <p class="h1-sub">
+        <span class="t-en">Praxovo is an AI patient concierge on your clinic's own website. It answers international enquiries 24/7 — in the patient's language, from your approved materials only. No health claims. No improvising. Just booked consultations.</span>
+        <span class="t-de">Praxovo ist ein KI-Patientenconcierge auf Ihrer Klinikwebsite. Er beantwortet internationale Anfragen 24/7 — in der Sprache des Patienten, ausschließlich aus Ihren genehmigten Materialien. Keine Gesundheitsaussagen. Kein Improvisieren.</span>
+        <span class="t-hu">A Praxovo egy AI páciens-concierge a klinika weboldalán. 24/7 fogadja a külföldi érdeklődőket — a páciens nyelvén, kizárólag a jóváhagyott anyagból. Soha nem rögtönöz. Csak foglalt konzultációk.</span>
+        <span class="t-ie">Praxovo is an AI patient concierge on your clinic's own website. It answers enquiries from Ireland and the UK 24/7 — in English, from your approved materials only. No health claims. No improvising.</span>
+      </p>
+      <div class="cta-row">
+        <a class="cta-p" href="#demo">
+          <span class="t-en">Book a demo →</span><span class="t-de">Demo anfragen →</span><span class="t-hu">Demót kérek →</span><span class="t-ie">Book a demo →</span>
+        </a>
+        <a class="cta-s" href="#how">
+          <span class="t-en">See how it works</span><span class="t-de">So funktioniert es</span><span class="t-hu">Hogyan működik</span><span class="t-ie">See how it works</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="chat-box">
+        <div class="chat-hd">
+          <div class="chat-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div>
+            <div class="chat-nm" id="chat-clinic-name">Budapest Dental Clinic</div>
+            <div class="chat-st"><span class="odot"></span>
+              <span class="t-en">Online · responding instantly</span>
+              <span class="t-de">Online · sofortige Antwort</span>
+              <span class="t-hu">Online · azonnal válaszol</span>
+              <span class="t-ie">Online · responding instantly</span>
+            </div>
+          </div>
+        </div>
+        <div class="chat-body" id="chat-msgs"></div>
+        <div class="typr" id="typr"><span class="td"></span><span class="td"></span><span class="td"></span></div>
+        <div class="chat-ft">
+          <span class="lang-badge">🇩🇪 DE</span>
+          <span class="lang-badge">🇬🇧 EN</span>
+          <span class="lang-badge">🇮🇪 EN</span>
+          <span class="lang-badge">🇭🇺 HU</span>
+          <span class="lang-badge">🇦🇹 DE</span>
+          <span class="lang-badge">🇷🇴 RO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-w">
+    <div class="stat">
+      <div class="stat-n">60k+</div>
+      <div class="stat-l t-en">Dental tourists in Budapest yearly</div>
+      <div class="stat-l t-de">Zahntouristen in Budapest jährlich</div>
+      <div class="stat-l t-hu">Fogászati turista Budapesten évente</div>
+      <div class="stat-l t-ie">Dental tourists visit Budapest yearly</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">24/7</div>
+      <div class="stat-l t-en">Multilingual coverage</div>
+      <div class="stat-l t-de">Mehrsprachige Abdeckung</div>
+      <div class="stat-l t-hu">Többnyelvű lefedettség</div>
+      <div class="stat-l t-ie">Multilingual coverage</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n accent">0</div>
+      <div class="stat-l t-en">Unapproved health claims — ever</div>
+      <div class="stat-l t-de">Unzulässige Gesundheitsaussagen</div>
+      <div class="stat-l t-hu">Jogosulatlan egészségügyi állítás</div>
+      <div class="stat-l t-ie">Unapproved health claims — ever</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">B2B</div>
+      <div class="stat-l t-en">Setup + monthly SaaS · no per-lead fees</div>
+      <div class="stat-l t-de">Setup + monatl. SaaS · keine Lead-Gebühren</div>
+      <div class="stat-l t-hu">Setup + havidíj · nincs per-lead díj</div>
+      <div class="stat-l t-ie">Setup + monthly SaaS · no per-lead fees</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="sec">
+  <div class="sec-w">
+    <p class="ey t-en">The problem</p><p class="ey t-de">Das Problem</p><p class="ey t-hu">A probléma</p><p class="ey t-ie">The problem</p>
+    <h2 class="t-en">International leads don't wait<br>until Monday morning</h2>
+    <h2 class="t-de">Internationale Anfragen warten nicht<br>bis Montagmorgen</h2>
+    <h2 class="t-hu">A külföldi érdeklődők<br>nem várnak hétfőig</h2>
+    <h2 class="t-ie">Patients from Ireland don't wait<br>until Monday morning</h2>
+    <div class="prob-grid">
+      <div class="pc">
+        <span class="pc-ico">🌙</span>
+        <h3 class="t-en">Off-hours silence</h3><h3 class="t-de">Stille außerhalb der Arbeitszeiten</h3><h3 class="t-hu">Munkaidőn kívüli csend</h3><h3 class="t-ie">Evening silence</h3>
+        <p class="t-en">Most Western European patients enquire in the evening. A delayed reply means a lost case — to a competitor who answered first.</p>
+        <p class="t-de">Die meisten westeuropäischen Patienten fragen abends an. Eine verspätete Antwort bedeutet einen verlorenen Fall.</p>
+        <p class="t-hu">A legtöbb nyugat-európai páciens este kérdez. Egy késedelmes válasz elveszett esetet jelent — annak a konkurensnek, aki hamarabb válaszolt.</p>
+        <p class="t-ie">Most Irish and UK patients research dental treatment in the evening. A delayed reply means a lost case — to a competitor who answered first.</p>
+      </div>
+      <div class="pc">
+        <span class="pc-ico">🗣️</span>
+        <h3 class="t-en">Language barrier</h3><h3 class="t-de">Sprachbarriere</h3><h3 class="t-hu">Nyelvi akadály</h3><h3 class="t-ie">Language barrier</h3>
+        <p class="t-en">A German patient who gets a reply in Hungarian doesn't book. Multilingual human staff coverage is expensive and inconsistent.</p>
+        <p class="t-de">Ein Patient, der eine Antwort auf Ungarisch erhält, bucht nicht. Mehrsprachiges Personal ist teuer und inkonsistent.</p>
+        <p class="t-hu">Egy német páciens, aki magyar választ kap, nem foglal. Az emberi stáb általi többnyelvű lefedés drága és következetlen.</p>
+        <p class="t-ie">A patient from Dublin who gets a reply in Hungarian won't book. Consistent multilingual coverage by staff is expensive and hard to maintain.</p>
+      </div>
+      <div class="pc">
+        <span class="pc-ico">⚖️</span>
+        <h3 class="t-en">Compliance risk</h3><h3 class="t-de">Compliance-Risiko</h3><h3 class="t-hu">Megfelelőségi kockázat</h3><h3 class="t-ie">Compliance risk</h3>
+        <p class="t-en">A chatbot that improvises health or outcome claims exposes your clinic to GVH sanctions. Fines can reach a significant share of annual revenue.</p>
+        <p class="t-de">Ein Chatbot, der Gesundheitsaussagen improvisiert, setzt Ihre Klinik GVH-Sanktionen aus. Bußgelder können einen erheblichen Anteil des Jahresumsatzes erreichen.</p>
+        <p class="t-hu">Egy improvizáló chatbot GVH-szankcióknak teszi ki a klinikát. A bírság az éves árbevétel érzékeny hányadát elérheti.</p>
+        <p class="t-ie">A chatbot that improvises health or outcome claims exposes your clinic to GVH sanctions. Fines can reach a significant share of annual revenue.</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div class="vs-col">
+        <div class="vs-h bad">✕ &nbsp;<span class="t-en">Ordinary chatbot</span><span class="t-de">Gewöhnlicher Chatbot</span><span class="t-hu">Hagyományos chatbot</span><span class="t-ie">Ordinary chatbot</span></div>
+        <div class="vs-b">
+          <div class="vi"><span class="vi-i x">✕</span><span class="t-en">Improvises health claims when its knowledge runs out</span><span class="t-de">Improvisiert Gesundheitsaussagen, wenn das Wissen endet</span><span class="t-hu">Feltalál egészségügyi állításokat, ha elfogy a tudása</span><span class="t-ie">Improvises health claims when its knowledge runs out</span></div>
+          <div class="vi"><span class="vi-i x">✕</span><span class="t-en">Responds in one language only</span><span class="t-de">Antwortet nur in einer Sprache</span><span class="t-hu">Csak egy nyelven válaszol</span><span class="t-ie">Responds in one language only</span></div>
+          <div class="vi"><span class="vi-i x">✕</span><span class="t-en">No GDPR Art. 9 consent before collecting health data</span><span class="t-de">Keine DSGVO Art. 9 Einwilligung vor Datenerhebung</span><span class="t-hu">Nincs GDPR 9. cikk hozzájárulás az adatgyűjtés előtt</span><span class="t-ie">No GDPR Art. 9 consent before collecting health data</span></div>
+          <div class="vi"><span class="vi-i x">✕</span><span class="t-en">Answers clinical questions it shouldn't touch</span><span class="t-de">Beantwortet klinische Fragen, die es nicht sollte</span><span class="t-hu">Olyan klinikai kérdéseket válaszol, amelyeket nem kellene</span><span class="t-ie">Answers clinical questions it shouldn't touch</span></div>
+        </div>
+      </div>
+      <div class="vs-col">
+        <div class="vs-h good">✓ &nbsp;Praxovo</div>
+        <div class="vs-b">
+          <div class="vi"><span class="vi-i c">✓</span><span class="t-en">Fail-closed: only approved clinic content, nothing else</span><span class="t-de">Fail-closed: nur genehmigter Klinikinhalt, nichts sonst</span><span class="t-hu">Fail-closed: csak jóváhagyott tartalom, semmi más</span><span class="t-ie">Fail-closed: only approved clinic content, nothing else</span></div>
+          <div class="vi"><span class="vi-i c">✓</span><span class="t-en">DE · EN · HU · RO and more — auto-detected per patient</span><span class="t-de">DE · EN · HU · RO und mehr — automatisch erkannt</span><span class="t-hu">DE · EN · HU · RO és több — automatikusan érzékelve</span><span class="t-ie">DE · EN · HU and more — auto-detected per patient</span></div>
+          <div class="vi"><span class="vi-i c">✓</span><span class="t-en">Explicit logged consent before any data is collected</span><span class="t-de">Ausdrückliche protokollierte Einwilligung vor Datenerhebung</span><span class="t-hu">Kifejezett naplózott hozzájárulás minden adatgyűjtés előtt</span><span class="t-ie">Explicit logged consent before any data is collected</span></div>
+          <div class="vi"><span class="vi-i c">✓</span><span class="t-en">Clinical questions always routed to your specialist</span><span class="t-de">Klinische Fragen immer an Ihren Spezialisten weitergeleitet</span><span class="t-hu">Klinikai kérdések mindig a szakemberhez irányítva</span><span class="t-ie">Clinical questions always routed to your specialist</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec sec-bg" id="how">
+  <div class="sec-w">
+    <p class="ey t-en">How it works</p><p class="ey t-de">So funktioniert es</p><p class="ey t-hu">Hogyan működik</p><p class="ey t-ie">How it works</p>
+    <h2 class="t-en">From first message to<br><i>booked consultation</i></h2>
+    <h2 class="t-de">Von der ersten Nachricht zur<br><i>gebuchten Beratung</i></h2>
+    <h2 class="t-hu">Az első üzenettől a<br><i>foglalt konzultációig</i></h2>
+    <h2 class="t-ie">From first message to<br><i>booked consultation</i></h2>
+    <div class="how-grid">
+      <div class="steps">
+        <div class="si">
+          <div class="si-dot">1</div>
+          <div class="si-body">
+            <h4 class="t-en">Patient arrives — at any hour</h4><h4 class="t-de">Patient kommt — zu jeder Stunde</h4><h4 class="t-hu">A páciens megérkezik — bármikor</h4><h4 class="t-ie">Patient arrives — at any hour</h4>
+            <p class="t-en">A German visitor arrives at 10pm with questions about All-on-4. Praxovo greets them instantly in their own language.</p>
+            <p class="t-de">Ein deutscher Besucher kommt um 22 Uhr mit Fragen zu All-on-4. Praxovo begrüßt ihn sofort in seiner Sprache.</p>
+            <p class="t-hu">Egy német látogató este tízen érkezik All-on-4 kérdéssel. A Praxovo azonnal üdvözli a saját nyelvén.</p>
+            <p class="t-ie">A patient from Dublin arrives at 9pm with questions about implants. Praxovo greets them instantly in English.</p>
+          </div>
+        </div>
+        <div class="si">
+          <div class="si-dot">2</div>
+          <div class="si-body">
+            <h4 class="t-en">Understands the need, answers from your content</h4><h4 class="t-de">Versteht das Bedürfnis, antwortet aus Ihrem Inhalt</h4><h4 class="t-hu">Megérti az igényt, a klinika anyagából válaszol</h4><h4 class="t-ie">Understands the need, answers from your content</h4>
+            <p class="t-en">Whether it's implants, crowns, or All-on-4 — Praxovo answers from your approved materials only. Never improvises.</p>
+            <p class="t-de">Ob Implantate, Kronen oder All-on-4 — Praxovo antwortet ausschließlich aus Ihren genehmigten Materialien. Improvisiert nie.</p>
+            <p class="t-hu">Legyen szó implantátumról, koronáról vagy All-on-4-ről — a Praxovo kizárólag jóváhagyott anyagokból válaszol. Soha nem rögtönöz.</p>
+            <p class="t-ie">Whether it's implants, veneers, or All-on-4 — Praxovo answers from your approved materials only. Never improvises.</p>
+          </div>
+        </div>
+        <div class="si">
+          <div class="si-dot">3</div>
+          <div class="si-body">
+            <h4 class="t-en">Consent captured, lead qualified</h4><h4 class="t-de">Einwilligung eingeholt, Lead qualifiziert</h4><h4 class="t-hu">Hozzájárulás rögzítve, lead kvalifikálva</h4><h4 class="t-ie">Consent captured, lead qualified</h4>
+            <p class="t-en">When ready, contact details are collected with explicit GDPR Art. 9 consent. Clinical questions go to your team — never answered by the AI.</p>
+            <p class="t-de">Wenn bereit, werden Kontaktdaten mit DSGVO Art. 9 Einwilligung gesammelt. Klinische Fragen gehen an Ihr Team.</p>
+            <p class="t-hu">Ha a páciens készen áll, GDPR 9. cikk hozzájárulással rögzítjük az elérhetőséget. Klinikai kérdések a csapathoz mennek.</p>
+            <p class="t-ie">When ready, contact details are collected with explicit GDPR Art. 9 consent. Clinical questions go to your team — never the AI.</p>
+          </div>
+        </div>
+        <div class="si">
+          <div class="si-dot">4</div>
+          <div class="si-body">
+            <h4 class="t-en">Booked or nurtured — your data, always</h4><h4 class="t-de">Gebucht oder gepflegt — Ihre Daten, immer</h4><h4 class="t-hu">Foglalva vagy ápolva — az ön adata</h4><h4 class="t-ie">Booked or nurtured — your data, always</h4>
+            <p class="t-en">Ready patients go to your calendar. Others receive gentle, value-first follow-up in their language. You own every contact — forever.</p>
+            <p class="t-de">Bereite Patienten gehen in Ihren Kalender. Andere erhalten sanfte Nachverfolgung. Sie besitzen jeden Kontakt.</p>
+            <p class="t-hu">A kész páciensek a naptárba kerülnek. A többiek értékalapú utánkövetést kapnak. Minden kapcsolat az öné — örökre.</p>
+            <p class="t-ie">Ready patients go to your calendar. Others receive gentle, value-first follow-up. You own every contact — forever.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pipe">
+        <div class="pipe-h t-en">Live pipeline</div><div class="pipe-h t-de">Live-Pipeline</div><div class="pipe-h t-hu">Élő pipeline</div><div class="pipe-h t-ie">Live pipeline</div>
+        <div class="pi"><div class="pi-fl">🇩🇪</div><div class="pi-inf"><div class="pi-nm t-en">Klaus M. — All-on-4 enquiry</div><div class="pi-nm t-de">Klaus M. — All-on-4 Anfrage</div><div class="pi-nm t-hu">Klaus M. — All-on-4 érdeklődő</div><div class="pi-nm t-ie">Klaus M. — All-on-4 enquiry</div><div class="pi-sb t-en">Qualified · 2 min ago</div><div class="pi-sb t-de">Qualifiziert · vor 2 Min.</div><div class="pi-sb t-hu">Kvalifikálva · 2 perce</div><div class="pi-sb t-ie">Qualified · 2 min ago</div></div><span class="pib b-live">Live</span></div>
+        <div class="pi"><div class="pi-fl">🇮🇪</div><div class="pi-inf"><div class="pi-nm t-en">Sarah T. — Implants + crowns</div><div class="pi-nm t-de">Sarah T. — Implantate + Kronen</div><div class="pi-nm t-hu">Sarah T. — Implantátumok + koronák</div><div class="pi-nm t-ie">Sarah T. — Implants + crowns</div><div class="pi-sb t-en">Consultation booked · today</div><div class="pi-sb t-de">Beratung gebucht · heute</div><div class="pi-sb t-hu">Konzultáció foglalva · ma</div><div class="pi-sb t-ie">Consultation booked · today</div></div><span class="pib b-bkd t-en">Booked</span><span class="pib b-bkd t-de">Gebucht</span><span class="pib b-bkd t-hu">Foglalt</span><span class="pib b-bkd t-ie">Booked</span></div>
+        <div class="pi"><div class="pi-fl">🇦🇹</div><div class="pi-inf"><div class="pi-nm t-en">Maria K. — Veneer interest</div><div class="pi-nm t-de">Maria K. — Veneer-Interesse</div><div class="pi-nm t-hu">Maria K. — Veneer érdeklődő</div><div class="pi-nm t-ie">Maria K. — Veneer interest</div><div class="pi-sb t-en">Nurture · day 2</div><div class="pi-sb t-de">Pflege · Tag 2</div><div class="pi-sb t-hu">Nurture · 2. nap</div><div class="pi-sb t-ie">Nurture · day 2</div></div><span class="pib b-nur">Nurture</span></div>
+        <div class="pi"><div class="pi-fl">🇬🇧</div><div class="pi-inf"><div class="pi-nm t-en">James R. — Clinical question</div><div class="pi-nm t-de">James R. — Klinische Frage</div><div class="pi-nm t-hu">James R. — Klinikai kérdés</div><div class="pi-nm t-ie">James R. — Clinical question</div><div class="pi-sb t-en">Routed to specialist</div><div class="pi-sb t-de">An Spezialisten weitergeleitet</div><div class="pi-sb t-hu">Szakemberhez irányítva</div><div class="pi-sb t-ie">Routed to specialist</div></div><span class="pib b-rt t-en">Routed</span><span class="pib b-rt t-de">Weitergel.</span><span class="pib b-rt t-hu">Irányítva</span><span class="pib b-rt t-ie">Routed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="sec" id="comply">
+  <div class="sec-w">
+    <div class="cpl-grid">
+      <div class="cpl-txt">
+        <p class="ey t-en">Compliance</p><p class="ey t-de">Compliance</p><p class="ey t-hu">Megfelelőség</p><p class="ey t-ie">Compliance</p>
+        <h2 class="t-en">The chatbot that won't<br>get your clinic <i>fined</i></h2>
+        <h2 class="t-de">Der Chatbot, der Ihrer Klinik<br>kein <i>Bußgeld</i> einbringt</h2>
+        <h2 class="t-hu">A chatbot, amely nem teszi ki<br><i>bírságnak</i> a klinikát</h2>
+        <h2 class="t-ie">The chatbot that won't<br>get your clinic <i>fined</i></h2>
+        <p class="cpl-txt t-en">The GVH actively sanctions clinics for unlawful health and outcome claims. A chatbot that improvises is a liability. Praxovo's fail-closed architecture makes unapproved claims structurally impossible — the constraint lives in the code, not the prompt.</p>
+        <p class="cpl-txt t-de">Die GVH sanktioniert Kliniken für unzulässige Gesundheitsaussagen. Praxovos Fail-Closed-Architektur macht nicht genehmigte Aussagen strukturell unmöglich — die Einschränkung liegt im Code.</p>
+        <p class="cpl-txt t-hu">A GVH aktívan szankcionálja a jogellenes egészségügyi állításokat tevő klinikákat. A Praxovo fail-closed architektúrája szerkezetileg kizárja a jóváhagyatlan állításokat — a korlát a kódban él, nem a promptban.</p>
+        <p class="cpl-txt t-ie">The GVH actively sanctions clinics for unlawful health and outcome claims. A chatbot that improvises is a liability. Praxovo's fail-closed architecture makes unapproved claims structurally impossible.</p>
+      </div>
+      <div class="rules">
+        <div class="rules-ttl t-en">Hard rules — enforced in code</div>
+        <div class="rules-ttl t-de">Harte Regeln — im Code durchgesetzt</div>
+        <div class="rules-ttl t-hu">Kemény szabályok — kódban érvényesítve</div>
+        <div class="rules-ttl t-ie">Hard rules — enforced in code</div>
+        <div class="rule"><div class="ri"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div><p><strong class="t-en">Approved content only.</strong><strong class="t-de">Nur genehmigter Inhalt.</strong><strong class="t-hu">Csak jóváhagyott tartalom.</strong><strong class="t-ie">Approved content only.</strong> <span class="t-en">No material → no response. The AI cannot invent facts.</span><span class="t-de">Kein Material → keine Antwort. Die KI kann keine Fakten erfinden.</span><span class="t-hu">Nincs anyag → nincs válasz. Az AI nem tud tényeket kitalálni.</span><span class="t-ie">No material → no response. The AI cannot invent facts.</span></p></div>
+        <div class="rule"><div class="ri"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div><p><strong class="t-en">No health or outcome claims.</strong><strong class="t-de">Keine Gesundheits- oder Ergebnisaussagen.</strong><strong class="t-hu">Nincs egészségügyi állítás.</strong><strong class="t-ie">No health or outcome claims.</strong> <span class="t-en">Praxovo never states efficacy, savings, or treatment results.</span><span class="t-de">Praxovo gibt nie Wirksamkeit oder Ergebnisse an.</span><span class="t-hu">A Praxovo soha nem állít hatékonyságot vagy eredményt.</span><span class="t-ie">Praxovo never states efficacy, savings, or treatment results.</span></p></div>
+        <div class="rule"><div class="ri"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div><p><strong class="t-en">Clinical questions → your specialist.</strong><strong class="t-de">Klinische Fragen → Ihr Spezialist.</strong><strong class="t-hu">Klinikai kérdések → szakember.</strong><strong class="t-ie">Clinical questions → your specialist.</strong> <span class="t-en">Diagnosis, symptoms, medication: always routed, never answered by AI.</span><span class="t-de">Diagnose, Symptome, Medikamente: immer weitergeleitet.</span><span class="t-hu">Diagnózis, tünetek, gyógyszer: mindig irányítva, soha nem az AI válaszolja.</span><span class="t-ie">Diagnosis, symptoms, medication: always routed, never AI.</span></p></div>
+        <div class="rule"><div class="ri"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div><p><strong class="t-en">GDPR Art. 9 health data.</strong><strong class="t-de">DSGVO Art. 9 Gesundheitsdaten.</strong><strong class="t-hu">GDPR 9. cikk egészségügyi adat.</strong><strong class="t-ie">GDPR Art. 9 health data.</strong> <span class="t-en">Explicit logged consent before any personal data is collected.</span><span class="t-de">Ausdrückliche protokollierte Einwilligung vor der Datenerhebung.</span><span class="t-hu">Kifejezett, naplózott hozzájárulás minden adatgyűjtés előtt.</span><span class="t-ie">Explicit logged consent before any personal data is collected.</span></p></div>
+        <div class="rule"><div class="ri"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div><p><strong class="t-en">AI always identifies itself.</strong><strong class="t-de">KI identifiziert sich immer.</strong><strong class="t-hu">Az AI mindig azonosítja magát.</strong><strong class="t-ie">AI always identifies itself.</strong> <span class="t-en">EU AI Act compliant — patients always know they're talking to an AI.</span><span class="t-de">EU-KI-Gesetz konform — Patienten wissen immer, dass sie mit KI sprechen.</span><span class="t-hu">EU AI Act megfelelő — a páciensek mindig tudják, hogy AI-jal kommunikálnak.</span><span class="t-ie">EU AI Act compliant — patients always know they're talking to an AI.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec sec-bg" id="pricing">
+  <div class="sec-w">
+    <p class="ey t-en">Pricing</p><p class="ey t-de">Preise</p><p class="ey t-hu">Árazás</p><p class="ey t-ie">Pricing</p>
+    <h2 class="t-en">Simple, transparent, <i>B2B</i></h2>
+    <h2 class="t-de">Einfach, transparent, <i>B2B</i></h2>
+    <h2 class="t-hu">Egyszerű, átlátható, <i>B2B</i></h2>
+    <h2 class="t-ie">Simple, transparent, <i>B2B</i></h2>
+    <p class="sec-sub t-en">Unlike lead brokers, we never own or monetise your patients. You pay a one-time setup fee and a monthly SaaS retainer — that's it.</p>
+    <p class="sec-sub t-de">Anders als Lead-Broker besitzen wir Ihre Patienten nie. Sie zahlen eine einmalige Einrichtungsgebühr und eine monatliche SaaS-Pauschale.</p>
+    <p class="sec-sub t-hu">A lead-brókerekkel ellentétben mi soha nem bírjuk a pácienseit. Egyszeri setup-díjat és havi SaaS retainert fizet — ennyi.</p>
+    <p class="sec-sub t-ie">Unlike lead brokers, we never own or monetise your patients. You pay a one-time setup fee and a monthly SaaS retainer — that's it.</p>
+    <div class="model-grid">
+      <div class="mc">
+        <div class="mc-tag t-en">One-time</div><div class="mc-tag t-de">Einmalig</div><div class="mc-tag t-hu">Egyszeri</div><div class="mc-tag t-ie">One-time</div>
+        <div class="mc-title t-en">Setup</div><div class="mc-title t-de">Einrichtung</div><div class="mc-title t-hu">Beállítás</div><div class="mc-title t-ie">Setup</div>
+        <div class="mc-sub t-en">Knowledge base, customisation, integration, and testing.</div><div class="mc-sub t-de">Wissensbasis, Anpassung, Integration und Tests.</div><div class="mc-sub t-hu">Tudásbázis, testreszabás, integráció és tesztelés.</div><div class="mc-sub t-ie">Knowledge base, customisation, integration, and testing.</div>
+        <div class="mc-div"></div>
+        <ul class="mc-feat">
+          <li class="t-en">Clinic KB from approved materials</li><li class="t-de">Klinik-KB aus genehmigten Materialien</li><li class="t-hu">Klinika KB jóváhagyott anyagokból</li><li class="t-ie">Clinic KB from approved materials</li>
+          <li class="t-en">Widget embedded on your website</li><li class="t-de">Widget auf Ihrer Website eingebettet</li><li class="t-hu">Widget beágyazva a weboldalba</li><li class="t-ie">Widget embedded on your website</li>
+          <li class="t-en">Compliance review included</li><li class="t-de">Compliance-Prüfung inklusive</li><li class="t-hu">Compliance átvizsgálás benne</li><li class="t-ie">Compliance review included</li>
+        </ul>
+      </div>
+      <div class="mc feat">
+        <div class="mc-tag">SaaS retainer</div>
+        <div class="mc-title t-en">Monthly</div><div class="mc-title t-de">Monatlich</div><div class="mc-title t-hu">Havidíj</div><div class="mc-title t-ie">Monthly</div>
+        <div class="mc-sub t-en">Full operation. Patient data stays with your clinic.</div><div class="mc-sub t-de">Vollbetrieb. Patientendaten bleiben bei Ihrer Klinik.</div><div class="mc-sub t-hu">Teljes üzemeltetés. Páciens adatok a klinikánál maradnak.</div><div class="mc-sub t-ie">Full operation. Patient data stays with your clinic.</div>
+        <div class="mc-div"></div>
+        <ul class="mc-feat">
+          <li class="t-en">24/7 multilingual concierge</li><li class="t-de">24/7 mehrsprachiger Concierge</li><li class="t-hu">24/7 többnyelvű concierge</li><li class="t-ie">24/7 multilingual concierge</li>
+          <li class="t-en">Lead capture + value-first nurture</li><li class="t-de">Lead-Erfassung + Pflege</li><li class="t-hu">Lead rögzítés + értékalapú nurture</li><li class="t-ie">Lead capture + value-first nurture</li>
+          <li class="t-en">Content updates included</li><li class="t-de">Inhaltsaktualisierungen inklusive</li><li class="t-hu">Tartalomfrissítések benne</li><li class="t-ie">Content updates included</li>
+          <li class="t-en">You own all patient data</li><li class="t-de">Sie besitzen alle Patientendaten</li><li class="t-hu">Ön tulajdonolja az összes adatot</li><li class="t-ie">You own all patient data</li>
+        </ul>
+      </div>
+      <div class="mc">
+        <div class="mc-tag t-en">What you keep</div><div class="mc-tag t-de">Was Ihnen bleibt</div><div class="mc-tag t-hu">Ami az öné marad</div><div class="mc-tag t-ie">What you keep</div>
+        <div class="mc-title t-en">Always yours</div><div class="mc-title t-de">Immer Ihres</div><div class="mc-title t-hu">Mindig az öné</div><div class="mc-title t-ie">Always yours</div>
+        <div class="mc-sub t-en">We never broker, own, or monetise your patients.</div><div class="mc-sub t-de">Wir vermitteln, besitzen oder monetarisieren Ihre Patienten nie.</div><div class="mc-sub t-hu">Mi soha nem közvetítjük, nem bírjuk, nem monetizáljuk a pácienseit.</div><div class="mc-sub t-ie">We never broker, own, or monetise your patients.</div>
+        <div class="mc-div"></div>
+        <ul class="mc-feat">
+          <li class="t-en">All patient contacts and data</li><li class="t-de">Alle Patientenkontakte und Daten</li><li class="t-hu">Minden páciens-kapcsolat és adat</li><li class="t-ie">All patient contacts and data</li>
+          <li class="t-en">Your brand on every interaction</li><li class="t-de">Ihre Marke bei jeder Interaktion</li><li class="t-hu">Az ön márkája minden interakcióban</li><li class="t-ie">Your brand on every interaction</li>
+          <li class="t-en">No per-lead or per-booking fees</li><li class="t-de">Keine Lead- oder Buchungsgebühren</li><li class="t-hu">Nincs per-lead vagy per-foglalás díj</li><li class="t-ie">No per-lead or per-booking fees</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO FORM -->
+<section class="demo-sec" id="demo">
+  <div class="demo-w">
+    <div>
+      <p class="demo-ey t-en">Get started</p><p class="demo-ey t-de">Loslegen</p><p class="demo-ey t-hu">Kezdjük el</p><p class="demo-ey t-ie">Get started</p>
+      <h2 class="demo-h">
+        <span class="t-en">See Praxovo on your<br><i>own clinic's website</i></span>
+        <span class="t-de">Sehen Sie Praxovo auf<br>der <i>Website Ihrer Klinik</i></span>
+        <span class="t-hu">Lássa a Praxovót a<br><i>saját klinikájának weboldalán</i></span>
+        <span class="t-ie">See Praxovo on your<br><i>own clinic's website</i></span>
+      </h2>
+      <p class="demo-txt t-en">We build a live demo using your clinic's actual materials — so you see exactly what your international patients would experience before you commit to anything.</p>
+      <p class="demo-txt t-de">Wir erstellen eine Live-Demo mit den tatsächlichen Materialien Ihrer Klinik — damit Sie genau sehen, was Ihre internationalen Patienten erleben würden.</p>
+      <p class="demo-txt t-hu">Élő demót készítünk a klinika tényleges anyagaiból — így pontosan látja, mit tapasztalnának a külföldi páciensek, mielőtt bármiről döntene.</p>
+      <p class="demo-txt t-ie">We build a live demo using your clinic's actual materials — so you see exactly what your patients from Ireland and the UK would experience before you commit to anything.</p>
+      <div class="demo-pts">
+        <div class="dp"><div class="dp-d">✓</div><span class="t-en">Live demo built from your clinic's own materials</span><span class="t-de">Live-Demo aus Ihren eigenen Klinik-Materialien</span><span class="t-hu">Élő demó a klinika saját anyagaiból</span><span class="t-ie">Live demo built from your clinic's own materials</span></div>
+        <div class="dp"><div class="dp-d">✓</div><span class="t-en">No commitment until you've seen it work</span><span class="t-de">Keine Verpflichtung bis Sie es funktionieren sehen</span><span class="t-hu">Kötelezettség nincs, amíg nem látja működni</span><span class="t-ie">No commitment until you've seen it work</span></div>
+        <div class="dp"><div class="dp-d">✓</div><span class="t-en">We respond within one business day</span><span class="t-de">Wir antworten innerhalb eines Werktages</span><span class="t-hu">Egy munkanapon belül válaszolunk</span><span class="t-ie">We respond within one business day</span></div>
+      </div>
+    </div>
+    <div class="form-box">
+      <div class="form-ttl t-en">Book a demo</div><div class="form-ttl t-de">Demo anfragen</div><div class="form-ttl t-hu">Demót kérek</div><div class="form-ttl t-ie">Book a demo</div>
+      <div class="form-st t-en">We'll reply within one business day.</div><div class="form-st t-de">Wir antworten innerhalb eines Werktages.</div><div class="form-st t-hu">Egy munkanapon belül válaszolunk.</div><div class="form-st t-ie">We'll reply within one business day.</div>
+      <div id="fwrap">
+        <div class="fg-2">
+          <div class="fg"><label class="t-en">First name</label><label class="t-de">Vorname</label><label class="t-hu">Keresztnév</label><label class="t-ie">First name</label><input type="text" id="fn" placeholder="Anna"></div>
+          <div class="fg"><label class="t-en">Last name</label><label class="t-de">Nachname</label><label class="t-hu">Vezetéknév</label><label class="t-ie">Last name</label><input type="text" id="ln" placeholder="Kovács"></div>
+        </div>
+        <div class="fg"><label class="t-en">Clinic name</label><label class="t-de">Klinikname</label><label class="t-hu">Klinika neve</label><label class="t-ie">Clinic name</label><input type="text" id="cn" placeholder="Budapest Dental Clinic"></div>
+        <div class="fg"><label>Email</label><input type="email" id="em" placeholder="anna@clinic.hu"></div>
+        <div class="fg">
+          <label class="t-en">Your role</label><label class="t-de">Ihre Position</label><label class="t-hu">Pozíciója</label><label class="t-ie">Your role</label>
+          <select id="rl">
+            <option value="" disabled selected>—</option>
+            <option value="owner">Owner / Tulajdonos</option>
+            <option value="marketing">Marketing manager</option>
+            <option value="other">Other / Egyéb</option>
+          </select>
+        </div>
+        <div class="fg"><label class="t-en">Anything to add? (optional)</label><label class="t-de">Möchten Sie etwas hinzufügen? (optional)</label><label class="t-hu">Van valami hozzáfűznivalója? (opcionális)</label><label class="t-ie">Anything to add? (optional)</label><textarea id="mg" placeholder=""></textarea></div>
+        <button class="sbtn" id="sbtn" onclick="doSubmit()">
+          <span class="t-en">Request demo →</span><span class="t-de">Demo anfragen →</span><span class="t-hu">Demót kérek →</span><span class="t-ie">Request demo →</span>
+        </button>
+        <p class="fnote t-en">Your data is used only to follow up on this enquiry. No mailing lists.</p>
+        <p class="fnote t-de">Ihre Daten werden nur zur Beantwortung dieser Anfrage verwendet.</p>
+        <p class="fnote t-hu">Adatait kizárólag ennek a megkeresésnek a megválaszolásához használjuk.</p>
+        <p class="fnote t-ie">Your data is used only to follow up on this enquiry. No mailing lists.</p>
+      </div>
+      <div class="fsuccess" id="fsuccess">
+        <div class="fs-ico">✓</div>
+        <h3 class="t-en">We'll be in touch.</h3><h3 class="t-de">Wir melden uns.</h3><h3 class="t-hu">Hamarosan jelentkezünk.</h3><h3 class="t-ie">We'll be in touch.</h3>
+        <p class="t-en">Expect an email within one business day to arrange a live demo on your clinic's own materials.</p>
+        <p class="t-de">Erwarten Sie eine E-Mail innerhalb eines Werktages, um eine Live-Demo zu vereinbaren.</p>
+        <p class="t-hu">Egy munkanapon belül küldünk emailt az élő demó egyeztetéséhez.</p>
+        <p class="t-ie">Expect an email within one business day to arrange a live demo on your clinic's own materials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-w">
+    <span class="ft-logo">Praxovo.</span>
+    <p class="ft-txt">Aeterna Systems LLC · 30 N Gould St Ste N, Sheridan, WY 82801 · <a href="mailto:robert@aeternaprime.com">robert@aeternaprime.com</a></p>
+  </div>
+</footer>
+
+<script>
+var LANG='en';
+var CONVS={
+  en:[
+    {t:'p',m:'Hi — I\'m looking at All-on-4 implants. How many trips would I need to Budapest?'},
+    {t:'b',m:'Great question. For All-on-4, most patients need just <strong>2 visits</strong> — around 5 days for the placement, then a return 3–6 months later for the final prosthesis. Would you like me to walk you through the full timeline?'},
+    {t:'p',m:'Yes please. And roughly how does the cost compare to the UK?'},
+    {t:'b',m:'Budapest typically offers significant savings versus UK prices for the same quality of care. I can\'t give a specific figure without a consultation — but I can arrange a free one for you. Would that be helpful?'}
+  ],
+  de:[
+    {t:'p',m:'Hallo, ich interessiere mich für All-on-4. Wie viele Reisen nach Budapest wären nötig?'},
+    {t:'b',m:'Gute Frage. Die meisten Patienten benötigen für All-on-4 nur <strong>2 Besuche</strong> — etwa 5 Tage für die Implantation, dann nach 3–6 Monaten die endgültige Prothese. Soll ich Sie durch den Ablauf führen?'},
+    {t:'p',m:'Ja, gerne. Und wie sind die Kosten im Vergleich zu Deutschland?'},
+    {t:'b',m:'Budapest bietet bei gleicher Qualität typischerweise erhebliche Einsparungen. Einen genauen Betrag kann ich ohne Beratung nicht nennen — ich kann aber gern einen Termin vereinbaren.'}
+  ],
+  hu:[
+    {t:'p',m:'Üdvözlet! All-on-4 implantátum iránt érdeklődöm. Mennyi látogatás szükséges Budapestre?'},
+    {t:'b',m:'Remek kérdés! Az All-on-4 esetén a legtöbb páciens mindössze <strong>2 látogatással</strong> elvégzi — kb. 5 nap az implantáláshoz, majd 3–6 hónappal később a végleges fogsor. Részletesen bemutatom az ütemtervet?'},
+    {t:'p',m:'Igen, kérem. És milyen árakra számíthatok?'},
+    {t:'b',m:'A konkrét árat konzultáció nélkül nem tudom megadni — de szívesen egyeztetek Önnek egy ingyenes időpontot. Megfelelne?'}
+  ],
+  ie:[
+    {t:'p',m:'Hi there — I\'m based in Cork and looking at dental implants. How many trips to Budapest would I need?'},
+    {t:'b',m:'Welcome! For a standard implant case, most patients from Ireland manage in <strong>2 trips</strong> — roughly 5 days for placement, then a return visit 3–6 months later. We can also help coordinate your stay. Want me to walk you through a typical visit?'},
+    {t:'p',m:'That\'d be great. And how much would I save compared to prices in Ireland?'},
+    {t:'b',m:'Patients from Ireland typically save significantly on the same quality treatment. I can\'t quote a price without a consultation — but I can arrange a free one for you. Would that help?'}
+  ]
+};
+
+var chatTimer=null,msgIdx=0;
+function setLang(l){
+  LANG=l;
+  document.documentElement.setAttribute('data-lang',l);
+  document.querySelectorAll('.lb').forEach(function(b){b.classList.remove('on')});
+  var m={en:0,de:1,hu:2,ie:3};
+  document.querySelectorAll('.lb')[m[l]].classList.add('on');
+  document.documentElement.lang=l;
+  startChat();
+}
+function startChat(){
+  if(chatTimer)clearTimeout(chatTimer);
+  document.getElementById('chat-msgs').innerHTML='';
+  document.getElementById('typr').classList.remove('vis');
+  msgIdx=0;
+  chatTimer=setTimeout(function(){runMsg(CONVS[LANG])},500);
+}
+function runMsg(msgs){
+  if(msgIdx>=msgs.length)return;
+  var m=msgs[msgIdx],ty=document.getElementById('typr');
+  ty.classList.add('vis');
+  var delay=m.t==='p'?650:1300;
+  chatTimer=setTimeout(function(){
+    ty.classList.remove('vis');
+    var el=document.createElement('div');
+    el.className='bbl '+(m.t==='p'?'p':'b');
+    el.innerHTML=m.m;
+    document.getElementById('chat-msgs').appendChild(el);
+    setTimeout(function(){el.classList.add('vis')},20);
+    msgIdx++;
+    if(msgIdx<msgs.length)chatTimer=setTimeout(function(){runMsg(msgs)},m.t==='p'?1600:2200);
+  },delay);
+}
+function doSubmit(){
+  var fn=document.getElementById('fn').value.trim();
+  var em=document.getElementById('em').value.trim();
+  var cn=document.getElementById('cn').value.trim();
+  var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+  if(!fn||!em||!cn||!emailOk){
+    var msg={en:'Please fill in your name, clinic, and a valid email.',de:'Bitte geben Sie Name, Klinik und eine gültige E-Mail an.',hu:'Kérjük adja meg a nevét, klinikáját és egy érvényes emailt.',ie:'Please fill in your name, clinic, and a valid email.'};
+    alert(msg[LANG]);return;
+  }
+  var btn=document.getElementById('sbtn');
+  btn.disabled=true;
+  var sending={en:'Sending…',de:'Wird gesendet…',hu:'Küldés…',ie:'Sending…'};
+  btn.textContent=sending[LANG];
+  fetch('https://n8n.praxovo.com/webhook/praxovo-demo-request',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({fname:fn,lname:document.getElementById('ln').value.trim(),clinic:cn,email:em,role:document.getElementById('rl').value,message:document.getElementById('mg').value,lang:LANG,source:'praxovo.com'})
+  }).then(function(){showOk()}).catch(function(){
+    window.location.href='mailto:robert@aeternaprime.com?subject=Praxovo demo – '+encodeURIComponent(cn)+'&body='+encodeURIComponent('Name: '+fn+'\nClinic: '+cn+'\nEmail: '+em);
+    showOk();
+  });
+}
+function showOk(){
+  document.getElementById('fwrap').style.display='none';
+  document.getElementById('fsuccess').style.display='block';
+}
+window.addEventListener('load',startChat);
+</script>
+</body>
+</html>
